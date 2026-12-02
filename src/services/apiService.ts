@@ -22,7 +22,7 @@ async function fetchApi<T>(
   }
 
   const json = await response.json();
-  return json as T;
+  return (json.data ?? json) as T;
 }
 
 export const MovieService = {
@@ -40,3 +40,4 @@ export const MovieService = {
     );
   },
 };
+
