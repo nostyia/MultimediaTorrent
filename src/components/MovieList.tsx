@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
+import { Link } from "react-router-dom";
 
-export function MoviesData() {
+const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -63,7 +64,7 @@ export function MoviesData() {
         <div className="grid" style={{ marginTop: "1.5rem" }}>
           {movies.map((movie) => (
             <article className="card" key={movie.id}>
-              <a href="#" className="card-media">
+              <Link to={`/movie/${movie.id}`} className="card-media">
                 <img
                   src={movie.medium_cover_image}
                   alt="Póster de Órbita Ciega"
@@ -76,7 +77,7 @@ export function MoviesData() {
                   <span>▶</span>
                   <span>+</span>
                 </span>
-              </a>
+              </Link>
               <div className="card-body">
                 <h3 className="card-title">{movie.title}</h3>
                 <p className="card-meta">{movie.year}</p>
@@ -85,17 +86,19 @@ export function MoviesData() {
           ))}
         </div>
         <nav className="pagination" aria-label="Paginación">
-          <a href="#" aria-current="page">
+          <Link to="#" aria-current="page">
             1
-          </a>
-          <a href="#">2</a>
-          <a href="#">3</a>
-          <a href="#">4</a>
-          <a href="#" aria-label="Página siguiente">
+          </Link>
+          <Link to="#">2</Link>
+          <Link to="#">3</Link>
+          <Link to="#">4</Link>
+          <Link to="#" aria-label="Página siguiente">
             →
-          </a>
+          </Link>
         </nav>
       </section>
     </>
   );
-}
+};
+
+export default MovieList;
