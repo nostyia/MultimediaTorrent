@@ -1,6 +1,11 @@
-import { MoviesData } from "../MoviesData";
+import type { ReactNode } from "react";
 import "./Main.css";
-const Main = () => {
+
+interface MainProp {
+  children: ReactNode;
+}
+
+const Main = ({ children }: MainProp) => {
   return (
     <>
       <main id="main">
@@ -37,54 +42,7 @@ const Main = () => {
           </div>
         </section>
 
-        <section className="section wrap" aria-labelledby="ultimos">
-          <div className="section-head">
-            <div>
-              <h2 id="ultimos">Últimas 20 añadidas</h2>
-              <p>Recién incorporadas al catálogo · actualizado hoy</p>
-            </div>
-          </div>
-
-          <div className="chips" role="group" aria-label="Filtrar por género">
-            <button className="chip is-active" type="button">
-              Todas
-            </button>
-            <button className="chip" type="button">
-              Acción
-            </button>
-            <button className="chip" type="button">
-              Terror
-            </button>
-            <button className="chip" type="button">
-              Thriller
-            </button>
-            <button className="chip" type="button">
-              Drama
-            </button>
-            <button className="chip" type="button">
-              Ciencia ficción
-            </button>
-            <button className="chip" type="button">
-              Documental
-            </button>
-          </div>
-
-          <div className="grid" style={{ marginTop: "1.5rem" }}>
-            <MoviesData />
-          </div>
-
-          <nav className="pagination" aria-label="Paginación">
-            <a href="#" aria-current="page">
-              1
-            </a>
-            <a href="#">2</a>
-            <a href="#">3</a>
-            <a href="#">4</a>
-            <a href="#" aria-label="Página siguiente">
-              →
-            </a>
-          </nav>
-        </section>
+        {children}
       </main>
     </>
   );
