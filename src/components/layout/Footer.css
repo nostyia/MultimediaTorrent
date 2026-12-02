@@ -1,0 +1,60 @@
+/* ===== Footer ===== */
+.footer {
+  border-top: 1px solid var(--line);
+  background: #08080b;
+  padding-block: 2.4rem 1.6rem;
+  margin-top: 1rem;
+}
+.footer-top {
+  display: grid;
+  gap: 1.8rem;
+  margin-bottom: 2rem;
+}
+.footer h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+.footer ul {
+  display: grid;
+  gap: 0.5rem;
+}
+.footer a {
+  font-size: 0.88rem;
+  color: #c4c4d2;
+  transition: color 0.2s var(--ease);
+}
+.footer a:hover {
+  color: var(--accent);
+}
+.footer p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  max-width: 34ch;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: #6f6f80;
+}
+
+/* ===== Breakpoints ===== */
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-full {
+    grid-column: 1 / -1;
+  }
+  .footer-top {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
