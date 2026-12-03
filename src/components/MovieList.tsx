@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { Link } from "react-router-dom";
+import GenresPagination from "./layout/GenresPagination";
 
 const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState<number>(1);
+  const [genre, setGenre] = useState<string>();
 
   useEffect(() => {
     async function load() {
@@ -39,27 +41,7 @@ const MovieList = () => {
         </div>
 
         <div className="chips" role="group" aria-label="Filtrar por género">
-          <button className="chip is-active" type="button">
-            Todas
-          </button>
-          <button className="chip" type="button">
-            Acción
-          </button>
-          <button className="chip" type="button">
-            Terror
-          </button>
-          <button className="chip" type="button">
-            Thriller
-          </button>
-          <button className="chip" type="button">
-            Drama
-          </button>
-          <button className="chip" type="button">
-            Ciencia ficción
-          </button>
-          <button className="chip" type="button">
-            Documental
-          </button>
+          <GenresPagination />
         </div>
 
         <div className="grid" style={{ marginTop: "1.5rem" }}>

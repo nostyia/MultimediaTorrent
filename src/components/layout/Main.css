@@ -116,6 +116,7 @@
   overflow-x: auto;
   padding-bottom: 0.35rem;
   scrollbar-width: none;
+  flex-wrap: wrap;
 }
 .chips::-webkit-scrollbar {
   display: none;

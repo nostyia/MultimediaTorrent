@@ -30,17 +30,6 @@ const Hero = () => {
 
   if (error) return <p style={{ color: "red" }}>{error}</p>;
   return (
-    /**
-     * 
-     *   id: number;
-  title: string;
-  rating: number;
-  genres: [];
-  summary: string;
-  year: number;
-  medium_cover_image?: string;
-  torrents: [];
-     */
     <>
       <section className="hero">
         <img src={movie.large_cover_image} alt="" width="1600" height="900" />

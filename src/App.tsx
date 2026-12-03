@@ -3,6 +3,7 @@ import "./App.css";
 import HomePage from "./pages/HomePage";
 import ContactPage from "./pages/ContactPage";
 import MoviePage from "./pages/MoviePage";
+import MovieGenresPage from "./pages/MovieGenresPage";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/movie/:id" element={<MoviePage />} />
+          <Route path="/genre/:genre" element={<MovieGenresPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </BrowserRouter>
