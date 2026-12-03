@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { Link } from "react-router-dom";
 import GenresPagination from "./layout/GenresPagination";
+import { ClipLoader } from "react-spinners";
 
 const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -27,7 +28,12 @@ const MovieList = () => {
     load();
   }, [page]);
 
-  if (loading) return <p>cargando películas...</p>;
+  if (loading)
+    return (
+      <div className="spinner-center">
+        <ClipLoader color="#36D7B7" loading={loading} size={200} />
+      </div>
+    );
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
