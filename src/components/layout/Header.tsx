@@ -1,17 +1,18 @@
+import { Link } from "react-router-dom";
 import "./Header.css";
 const Header = () => {
   return (
     <>
-      <a className="skip" href="#main">
+      <Link className="skip" to="#main">
         Saltar al contenido
-      </a>
+      </Link>
 
       <header className="header">
         <input type="checkbox" id="nav-toggle" className="nav-toggle" hidden />
-        <a href="/" className="brand">
+        <Link to="/" className="brand">
           <span className="brand-dot">◆</span>
           <span>MOVIE+</span>
-        </a>
+        </Link>
         <label
           htmlFor="nav-toggle"
           className="hamburger"
@@ -21,13 +22,13 @@ const Header = () => {
         </label>
 
         <nav className="nav" id="nav" aria-label="Principal">
-          <a href="/" aria-current="page">
+          <Link to="/" aria-current="page">
             Inicio
-          </a>
-          <a href="#">Películas</a>
-          <a href="#">Series</a>
-          <a href="#">Géneros</a>
-          <a href="contacto.html">Contacto</a>
+          </Link>
+          <Link to="#">Películas</Link>
+          <Link to="#">Series</Link>
+          <Link to="#">Géneros</Link>
+          <Link to="/contact">Contacto</Link>
         </nav>
 
         <div className="header-tools">
@@ -50,9 +51,9 @@ const Header = () => {
               aria-label="Buscar películas"
             />
           </form>
-          <a href="#" className="btn btn-primary">
+          <Link to="#" className="btn btn-primary">
             Mi cuenta
-          </a>
+          </Link>
         </div>
       </header>
     </>
