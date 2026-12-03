@@ -26,8 +26,8 @@ async function fetchApi<T>(
 }
 
 export const MovieService = {
-  async getMovies(): Promise<Movie[]> {
-    return fetchApi<Movie[]>("list_movies.json/?limit=24");
+  async getMovies(page: number = 1): Promise<Movie[]> {
+    return fetchApi<Movie[]>(`list_movies.json/?limit=24&page=${page}`);
   },
 
   async getMovieById(id: number): Promise<Movie> {

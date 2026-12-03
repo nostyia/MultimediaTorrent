@@ -6,12 +6,13 @@ const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState<number>(1);
 
   useEffect(() => {
     async function load() {
       try {
         setloading(true);
-        const results = await MovieService.getMovies();
+        const results = await MovieService.getMovies(page);
         setMovies(results.movies);
       } catch (err) {
         setError("No se pudieron cargar las películas.");
@@ -22,7 +23,7 @@ const MovieList = () => {
     }
 
     load();
-  }, []);
+  }, [page]);
 
   if (loading) return <p>cargando películas...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
@@ -32,8 +33,8 @@ const MovieList = () => {
       <section className="section wrap" aria-labelledby="ultimos">
         <div className="section-head">
           <div>
-            <h2 id="ultimos">Últimas 20 añadidas</h2>
-            <p>Recién incorporadas al catálogo · actualizado hoy</p>
+            <h2 id="ultimos">Últimas añadidas</h2>
+            <p>Recién incorporadas al catálogo</p>
           </div>
         </div>
 
@@ -67,12 +68,12 @@ const MovieList = () => {
               <Link to={`/movie/${movie.id}`} className="card-media">
                 <img
                   src={movie.medium_cover_image}
-                  alt="Póster de Órbita Ciega"
+                  alt={movie.title}
                   loading="lazy"
                   width="400"
                   height="600"
                 />
-                <span className="badge">4.7</span>
+                <span className="badge">{movie.rating}</span>
                 <span className="card-overlay" aria-hidden="true">
                   <span>▶</span>
                   <span>+</span>
@@ -86,15 +87,48 @@ const MovieList = () => {
           ))}
         </div>
         <nav className="pagination" aria-label="Paginación">
-          <Link to="#" aria-current="page">
-            1
-          </Link>
-          <Link to="#">2</Link>
-          <Link to="#">3</Link>
-          <Link to="#">4</Link>
-          <Link to="#" aria-label="Página siguiente">
+          <button
+            onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+            disabled={page === 1}
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: page === 1 ? "not-allowed" : "pointer",
+              opacity: page === 1 ? 0.5 : 1,
+              color: "inherit",
+              padding: "0.5rem 1rem",
+            }}
+          >
+            ←
+          </button>
+
+          {[page].map((p) => (
+            <Link
+              key={p}
+              to="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setPage(p);
+              }}
+              aria-current={page === p ? "page" : undefined}
+              className={page === p ? "is-active" : ""}
+            >
+              {p}
+            </Link>
+          ))}
+          <button
+            onClick={() => setPage((prev) => prev + 1)}
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              color: "inherit",
+              padding: "0.5rem 1rem",
+            }}
+            aria-label="Página siguiente"
+          >
             →
-          </Link>
+          </button>
         </nav>
       </section>
     </>
@@ -102,3 +136,4 @@ const MovieList = () => {
 };
 
 export default MovieList;
+
