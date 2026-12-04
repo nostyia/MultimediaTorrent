@@ -3,7 +3,7 @@ export interface Movie {
   title: string;
   rating: number;
   genres: string[];
-  summary: string;
+  description_full: string;
   year: number;
   medium_cover_image?: string;
   large_cover_image?: string;

@@ -1,0 +1,22 @@
+.single-movie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  place-content: center;
+}
+.single-movie .poster {
+  padding: 2rem;
+}
+.single-movie img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.single-movie .movie-info {
+  padding: 2rem;
+}
+.movie-info .movie-genres {
+  margin: 0.5rem 0;
+}
+.movie-info .movie-genres span {
+  margin-right: 0.5rem;
+}

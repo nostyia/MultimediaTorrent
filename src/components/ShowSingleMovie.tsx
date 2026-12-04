@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { useParams } from "react-router-dom";
 import NotFound from "./layout/NotFound";
-
+import "./ShowSingleMovie.css";
 const ShowSingleMovie = () => {
   const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setloading] = useState<boolean>(true);
@@ -29,16 +29,27 @@ const ShowSingleMovie = () => {
 
   if (loading) return <p>cargando películas...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
-
+  console.log(movie);
   return (
     <>
       {movie && movie.title && (
-        <>
-          <img src={movie.medium_cover_image} alt="" />
-          <h1>{movie.title}</h1>
-          <p>{movie.summary}</p>
-          <span>{movie.year}</span>
-        </>
+        <div className="single-movie">
+          <div className="poster">
+            <img src={movie.medium_cover_image} alt="" />
+          </div>
+          <div className="movie-info">
+            <h1>{movie.title}</h1>
+            <span>{movie.year}</span>
+            <div className="chips movie-genres">
+              {movie.genres.map((g) => (
+                <span className="chip" key={g}>
+                  {g}
+                </span>
+              ))}
+            </div>
+            <p>{movie.description_full}</p>
+          </div>
+        </div>
       )}
       {(!movie || !movie.title) && <NotFound />}
     </>
