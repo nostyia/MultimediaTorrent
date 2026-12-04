@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { Link, useParams } from "react-router-dom";
+import NotFound from "./layout/NotFound";
 
 const ShowSingleMovie = () => {
   const [movie, setMovie] = useState<Movie[]>([]);
@@ -13,7 +14,6 @@ const ShowSingleMovie = () => {
         setloading(true);
         const results = await MovieService.getMovieById(id);
         setMovie(results.movie);
-        console.log(results.movie);
       } catch (err) {
         setError("No se pudieron cargar las películas.");
         console.log(err);
@@ -23,28 +23,21 @@ const ShowSingleMovie = () => {
     }
 
     load();
-  }, []);
-
+  }, [id]);
   if (loading) return <p>cargando películas...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
-    /**
-     * 
-     *   id: number;
-  title: string;
-  rating: number;
-  genres: [];
-  summary: string;
-  year: number;
-  medium_cover_image?: string;
-  torrents: [];
-     */
     <>
-      <img src={movie.medium_cover_image} alt="" />
-      <h1>{movie.title}</h1>
-      <p>{movie.summary}</p>
-      <span>{movie.year}</span>
+      {movie.title && (
+        <>
+          <img src={movie.medium_cover_image} alt="" />
+          <h1>{movie.title}</h1>
+          <p>{movie.summary}</p>
+          <span>{movie.year}</span>
+        </>
+      )}
+      {!movie.title && <NotFound />}
     </>
   );
 };
