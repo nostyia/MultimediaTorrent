@@ -2,11 +2,21 @@ export interface Movie {
   id: number;
   title: string;
   rating: number;
-  genres: [];
+  genres: string[];
   summary: string;
   year: number;
   medium_cover_image?: string;
+  large_cover_image?: string;
   torrents: [];
+}
+
+interface MovieDetailsResponse {
+  movie: Movie;
+}
+
+interface MovieListResponse {
+  movies: Movie[];
+  movie_count: number;
 }
 
 const API_BASE_URL = "https://movies-api.accel.li/api/v2/";
@@ -26,22 +36,27 @@ async function fetchApi<T>(
 }
 
 export const MovieService = {
-  async getMovies(page: number = 1): Promise<Movie[]> {
-    return fetchApi<Movie[]>(`list_movies.json/?limit=24&page=${page}`);
-  },
-
-  async getMovieById(id: number): Promise<Movie> {
-    return fetchApi<Movie>(`movie_details.json/?movie_id=${id}`);
-  },
-
-  async getMovieByGenre(genre: string, page: number = 1): Promise<Movie> {
-    return fetchApi<Movie>(
-      `list_movies.json?limit=24&genre=${genre}&page=${page}`,
+  async getMovies(page: number = 1): Promise<MovieListResponse> {
+    return fetchApi<MovieListResponse>(
+      `list_movies.json/?limit=24&page=${page}`,
     );
   },
 
-  async searchMovies(query: string): Promise<Movie[]> {
-    return fetchApi<Movie[]>(
+  async getMovieById(id: number): Promise<MovieDetailsResponse> {
+    return fetchApi<MovieDetailsResponse>(`movie_details.json/?movie_id=${id}`);
+  },
+
+  async getMovieByGenre(
+    genre: string,
+    page: number = 1,
+  ): Promise<MovieListResponse> {
+    return fetchApi<MovieListResponse>(
+      `list_movies.json?limit=24&genre=${encodeURIComponent(genre)}&page=${page}`,
+    );
+  },
+
+  async searchMovies(query: string): Promise<MovieListResponse> {
+    return fetchApi<MovieListResponse>(
       `list_movies.json/?query_term=${encodeURIComponent(query)}`,
     );
   },

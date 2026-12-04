@@ -1,18 +1,20 @@
 import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import NotFound from "./layout/NotFound";
 
 const ShowSingleMovie = () => {
-  const [movie, setMovie] = useState<Movie[]>([]);
+  const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
+
   useEffect(() => {
     async function load() {
       try {
         setloading(true);
-        const results = await MovieService.getMovieById(id);
+        if (!id) return;
+        const results = await MovieService.getMovieById(Number(id));
         setMovie(results.movie);
       } catch (err) {
         setError("No se pudieron cargar las películas.");
@@ -24,12 +26,13 @@ const ShowSingleMovie = () => {
 
     load();
   }, [id]);
+
   if (loading) return <p>cargando películas...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
     <>
-      {movie.title && (
+      {movie && movie.title && (
         <>
           <img src={movie.medium_cover_image} alt="" />
           <h1>{movie.title}</h1>
@@ -37,9 +40,10 @@ const ShowSingleMovie = () => {
           <span>{movie.year}</span>
         </>
       )}
-      {!movie.title && <NotFound />}
+      {(!movie || !movie.title) && <NotFound />}
     </>
   );
 };
 
 export default ShowSingleMovie;
+

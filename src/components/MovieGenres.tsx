@@ -8,12 +8,13 @@ const MovieGenres = () => {
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState<number>(1);
-  const { genre } = useParams();
+  const { genre } = useParams<{ genre: string }>();
 
   useEffect(() => {
     async function load() {
       try {
         setloading(true);
+        if (!genre) return;
         const results = await MovieService.getMovieByGenre(genre, page);
         setMovies(results.movies);
       } catch (err) {
@@ -25,7 +26,7 @@ const MovieGenres = () => {
     }
 
     load();
-  }, [page]);
+  }, [genre, page]);
 
   if (loading)
     return (
@@ -112,3 +113,4 @@ const MovieGenres = () => {
 };
 
 export default MovieGenres;
+

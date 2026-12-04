@@ -9,8 +9,6 @@ const MovieList = () => {
   const [loading, setloading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [page, setPage] = useState<number>(1);
-  const [genre, setGenre] = useState<string>();
-
   useEffect(() => {
     async function load() {
       try {
@@ -90,7 +88,7 @@ const MovieList = () => {
             ←
           </button>
 
-          {[page].map((p) => (
+          {[page, page + 1, page + 2, page + 3].map((p) => (
             <Link
               key={p}
               to="#"
