@@ -34,8 +34,10 @@ export const MovieService = {
     return fetchApi<Movie>(`movie_details.json/?movie_id=${id}`);
   },
 
-  async getMovieByGenre(genre: string): Promise<Movie> {
-    return fetchApi<Movie>(`list_movies.json?genre=${genre}`);
+  async getMovieByGenre(genre: string, page: number = 1): Promise<Movie> {
+    return fetchApi<Movie>(
+      `list_movies.json?limit=24&genre=${genre}&page=${page}`,
+    );
   },
 
   async searchMovies(query: string): Promise<Movie[]> {

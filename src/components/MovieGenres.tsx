@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { Link, useParams } from "react-router-dom";
-import GenresPagination from "./layout/GenresPagination";
 import { ClipLoader } from "react-spinners";
 
 const MovieGenres = () => {
@@ -15,7 +14,7 @@ const MovieGenres = () => {
     async function load() {
       try {
         setloading(true);
-        const results = await MovieService.getMovieByGenre(genre);
+        const results = await MovieService.getMovieByGenre(genre, page);
         setMovies(results.movies);
       } catch (err) {
         setError("No se pudieron cargar las películas.");
@@ -39,10 +38,6 @@ const MovieGenres = () => {
   return (
     <>
       <section className="section wrap" aria-labelledby="ultimos">
-        <div className="chips" role="group" aria-label="Filtrar por género">
-          <GenresPagination />
-        </div>
-
         <div className="grid" style={{ marginTop: "1.5rem" }}>
           {movies.map((movie) => (
             <article className="card" key={movie.id}>
