@@ -3,9 +3,9 @@ import "./Header.css";
 const Header = () => {
   return (
     <>
-      <Link className="skip" to="#main">
+      {/* <Link className="skip" to="#main">
         Saltar al contenido
-      </Link>
+      </Link> */}
 
       <header className="header">
         <input type="checkbox" id="nav-toggle" className="nav-toggle" hidden />
@@ -51,9 +51,9 @@ const Header = () => {
               aria-label="Buscar películas"
             />
           </form>
-          <Link to="#" className="btn btn-primary">
+          {/* <Link to="#" className="btn btn-primary">
             Mi cuenta
-          </Link>
+          </Link> */}
         </div>
       </header>
     </>
