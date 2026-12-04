@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import ContactPage from "./pages/ContactPage";
 import MoviePage from "./pages/MoviePage";
 import MovieGenresPage from "./pages/MovieGenresPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/movie/:id" element={<MoviePage />} />
           <Route path="/genre/:genre" element={<MovieGenresPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </>
