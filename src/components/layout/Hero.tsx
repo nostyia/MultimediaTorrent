@@ -41,7 +41,7 @@ const Hero = () => {
             ))}
             <span>·</span>
           </div>
-          <p>{movie.summary}</p>
+          <p>{movie.description_full}</p>
           <div className="hero-actions">
             <Link to={`/movie/${movie.id}`} className="btn btn-primary">
               ▶ Reproducir
@@ -54,4 +54,3 @@ const Hero = () => {
 };
 
 export default Hero;
-

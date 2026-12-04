@@ -1,7 +1,12 @@
-# React App
+# React App Frontend + Yify Api
+run: npm run dev (for development)
 
-# Yify API
+## Yify API
+API: [https://yts.pw/api](https://yts.pw/api "Yify Api")
 
--- Work in progress --
+## Torrent Stream Server (todo: remove from front)
+run server: node /server/server.js
 
-Preview: [https://nostyia.github.io/MultimediaTorrent/](https://nostyia.github.io/MultimediaTorrent/ "Github Pages")
+### -- Work in progress --
+
+Preview only front, no torrent playing: [https://nostyia.github.io/MultimediaTorrent/](https://nostyia.github.io/MultimediaTorrent/ "Github Pages")
