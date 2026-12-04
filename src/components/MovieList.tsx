@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { MovieService, type Movie } from "../services/apiService";
 import { Link } from "react-router-dom";
 import GenresPagination from "./layout/GenresPagination";
-import { ClipLoader } from "react-spinners";
+import { BounceLoader } from "react-spinners";
 
 const MovieList = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -29,7 +29,12 @@ const MovieList = () => {
   if (loading)
     return (
       <div className="spinner-center">
-        <ClipLoader color="#36D7B7" loading={loading} size={200} />
+        <BounceLoader
+          color="#36D7B7"
+          loading={loading}
+          size={100}
+          speedMultiplier={0.1}
+        />
       </div>
     );
   if (error) return <p style={{ color: "red" }}>{error}</p>;
@@ -62,7 +67,6 @@ const MovieList = () => {
                 <span className="badge">{movie.rating}</span>
                 <span className="card-overlay" aria-hidden="true">
                   <span>▶</span>
-                  <span>+</span>
                 </span>
               </Link>
               <div className="card-body">

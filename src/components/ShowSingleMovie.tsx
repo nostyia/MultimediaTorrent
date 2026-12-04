@@ -3,6 +3,7 @@ import { MovieService, type Movie } from "../services/apiService";
 import { useParams } from "react-router-dom";
 import NotFound from "./layout/NotFound";
 import "./ShowSingleMovie.css";
+import { BounceLoader } from "react-spinners";
 const ShowSingleMovie = () => {
   const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setloading] = useState<boolean>(true);
@@ -27,7 +28,17 @@ const ShowSingleMovie = () => {
     load();
   }, [id]);
 
-  if (loading) return <p>cargando películas...</p>;
+  if (loading)
+    return (
+      <div className="spinner-center">
+        <BounceLoader
+          color="#36D7B7"
+          loading={loading}
+          size={100}
+          speedMultiplier={0.1}
+        />
+      </div>
+    );
   if (error) return <p style={{ color: "red" }}>{error}</p>;
   console.log(movie);
   return (
